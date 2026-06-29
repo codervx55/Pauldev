@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paul.Dev — Web Designer & Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-grey: #e5e7eb;
+            --primary-orange: #f97316;
+            --primary-purple: #7c3aed;
+            --secondary-amber: #fbbf24;
+            --dark-bg: #1a0b2e;
+            --darker-bg: #0f051a;
+            --card-bg: rgba(229, 231, 235, 0.03);
+            --border-color: rgba(229, 231, 235, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --primary-cyan: #00ffff;
+            --primary-pink: #ff00ff;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            background: var(--darker-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background */
+        .cyber-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--darker-bg); overflow: hidden; z-index: -5; }
+        .cyber-gradient {
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 20% 30%, rgba(0,255,255,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(255,0,255,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(124,58,237,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 60% 20%, rgba(249,115,22,0.15) 0%, transparent 50%);
+            animation: gradientRotate 30s linear infinite; filter: blur(40px);
+        }
+        @keyframes gradientRotate { 0%{transform:rotate(0deg) scale(1)} 50%{transform:rotate(180deg) scale(1.2)} 100%{transform:rotate(360deg) scale(1)} }
+        .matrix-rain { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; opacity: 0.15; }
+        .matrix-column { position: absolute; top: -100vh; font-family: 'Courier New', monospace; font-size: 14px; color: var(--primary-cyan); animation: matrixFall linear infinite; writing-mode: vertical-rl; text-orientation: upright; background: linear-gradient(to bottom, transparent 0%, var(--primary-cyan) 50%, transparent 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .matrix-column:nth-child(3n) { background: linear-gradient(to bottom, transparent 0%, var(--primary-pink) 50%, transparent 100%); }
+        .matrix-column:nth-child(5n) { background: linear-gradient(to bottom, transparent 0%, var(--primary-purple) 50%, transparent 100%); }
+        @keyframes matrixFall { 0%{transform:translateY(0)} 100%{transform:translateY(200vh)} }
+        .grid-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; }
+        .grid-lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px); background-size: 50px 50px; animation: gridMove 20s linear infinite; }
+        .grid-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(255,0,255,0.03) 2px, transparent 2px), linear-gradient(90deg, rgba(255,0,255,0.03) 2px, transparent 2px); background-size: 100px 100px; animation: gridMove 30s linear infinite reverse; }
+        @keyframes gridMove { 0%{transform:translate(0,0)} 100%{transform:translate(50px,50px)} }
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -3; }
+        .particle { position: absolute; width: 4px; height: 4px; background: var(--primary-cyan); border-radius: 50%; box-shadow: 0 0 10px var(--primary-cyan); animation: float 20s infinite; opacity: 0; }
+        .particle:nth-child(odd) { background: var(--primary-pink); box-shadow: 0 0 10px var(--primary-pink); animation-duration: 25s; }
+        @keyframes float { 0%{transform:translateY(100vh) translateX(0);opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{transform:translateY(-100vh) translateX(100px);opacity:0} }
+        .orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.5; animation: orbFloat 20s ease-in-out infinite; pointer-events: none; z-index: -4; }
+        .orb1 { width: 300px; height: 300px; background: var(--primary-cyan); top: 10%; left: -150px; }
+        .orb2 { width: 400px; height: 400px; background: var(--primary-pink); bottom: 10%; right: -200px; animation-delay: 5s; }
+        .orb3 { width: 250px; height: 250px; background: var(--primary-purple); top: 50%; left: 50%; animation-delay: 10s; }
+        @keyframes orbFloat { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(100px,-50px) scale(1.1)} 66%{transform:translate(-50px,100px) scale(0.9)} }
+        .scanlines { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .scanlines::after { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.8) 100%); pointer-events:none; }
+        .data-streams { position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -3; pointer-events: none; }
+        .data-stream { position: absolute; height: 1px; background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent); opacity: 0; animation: dataFlow 3s ease-in-out infinite; }
+        .data-stream:nth-child(odd) { background: linear-gradient(90deg, transparent, var(--primary-pink), transparent); animation-duration: 4s; }
+        @keyframes dataFlow { 0%{width:0;opacity:0;transform:translateX(0)} 50%{width:300px;opacity:0.8} 100%{width:0;opacity:0;transform:translateX(100vw)} }
+
+        /* Nav */
+        nav { position: fixed; top: 0; width: 100%; padding: 1rem 2rem; background: rgba(15,15,35,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color); z-index: 10000; transition: all 0.3s ease; }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-cyan); text-shadow: 0 0 20px var(--primary-cyan); cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s ease; }
+        .logo:hover { text-shadow: 0 0 30px var(--primary-cyan); transform: scale(1.05); }
+        .logo::before { content: '>'; margin-right: 0.5rem; color: var(--primary-orange); transition: all 0.3s ease; }
+        .logo::after { content: '_'; animation: blink 1s infinite; color: var(--primary-cyan); }
+        @keyframes blink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: all 0.3s ease; position: relative; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--primary-cyan); text-shadow: 0 0 10px var(--primary-cyan); }
+        .nav-links a::before { content:''; position:absolute; bottom:-5px; left:0; width:0; height:2px; background: linear-gradient(90deg, var(--primary-cyan), var(--primary-purple)); transition: width 0.3s ease; }
+        .nav-links a:hover::before { width: 100%; }
+        .cyber-button { display: inline-block; background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple)); color: var(--darker-bg); padding: 0.8rem 1.8rem; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s ease; clip-path: polygon(15px 0%, 100% 0%, calc(100% - 15px) 100%, 0% 100%); box-shadow: 0 0 20px rgba(0,255,255,0.3); }
+        .cyber-button:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(0,255,255,0.5); }
+        .mobile-menu-button { display: none; background: none; border: none; color: var(--primary-cyan); cursor: pointer; width: 30px; height: 30px; }
+        .hamburger { position: relative; width: 25px; height: 20px; margin: auto; }
+        .hamburger span { display: block; position: absolute; height: 2px; width: 100%; background: var(--primary-cyan); border-radius: 1px; transition: all 0.25s ease-in-out; box-shadow: 0 0 5px var(--primary-cyan); transform-origin: center; }
+        .hamburger span:nth-child(1){top:0} .hamburger span:nth-child(2){top:9px} .hamburger span:nth-child(3){top:18px}
+        .mobile-menu-button.active .hamburger span:nth-child(1){top:9px;transform:rotate(135deg);background:var(--primary-orange)}
+        .mobile-menu-button.active .hamburger span:nth-child(2){opacity:0;left:-25px}
+        .mobile-menu-button.active .hamburger span:nth-child(3){top:9px;transform:rotate(-135deg);background:var(--primary-orange)}
+        .mobile-menu { position: fixed; top: 78px; right: -100%; width: 80%; max-width: 350px; height: calc(100vh - 78px); background: var(--darker-bg); backdrop-filter: blur(20px); border-left: 2px solid var(--border-color); z-index: 9999; transition: right 0.4s cubic-bezier(0.23,1,0.32,1); overflow-y: auto; box-shadow: -10px 0 30px rgba(0,0,0,0.5); display: flex; flex-direction: column; }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9998; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .mobile-menu-overlay.active { opacity: 1; visibility: visible; }
+        .mobile-menu-header { padding: 2rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .mobile-menu-logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-cyan); text-shadow: 0 0 15px var(--primary-cyan); text-decoration: none; }
+        .mobile-menu-logo::before { content: '>'; margin-right: 0.5rem; color: var(--primary-orange); }
+        .mobile-menu-logo::after { content: '_'; animation: blink 1s infinite; }
+        .mobile-menu-close { background: none; border: none; color: var(--primary-cyan); font-size: 1.5rem; cursor: pointer; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+        .mobile-menu-close:hover { color: var(--primary-orange); transform: rotate(90deg); }
+        .mobile-menu-nav { padding: 0; flex-grow: 1; }
+        .mobile-menu-nav ul { list-style: none; }
+        .mobile-menu-nav a { display: block; padding: 1.5rem 2rem; color: var(--text-secondary); text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 1.1rem; transition: all 0.3s ease; border-bottom: 1px solid rgba(229,231,235,0.1); }
+        .mobile-menu-nav a:hover { color: var(--primary-cyan); background: rgba(0,255,255,0.05); padding-left: 3rem; }
+        .mobile-menu-cta { padding: 2rem; border-bottom: 1px solid var(--border-color); }
+        .mobile-menu-cta .cyber-button { width: 100%; text-align: center; }
+
+        /* Hero */
+        .hero { padding: 150px 2rem 100px; text-align: center; position: relative; min-height: 100vh; display: flex; align-items: center; }
+        .hero-container { max-width: 1400px; margin: 0 auto; width: 100%; }
+        .hero-badge { display: inline-block; background: rgba(0,255,255,0.1); border: 1px solid var(--primary-cyan); color: var(--primary-cyan); padding: 0.4rem 1.2rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2rem; box-shadow: 0 0 15px rgba(0,255,255,0.2); }
+        .hero-badge::before { content: '● '; color: #00ff88; animation: blink 1.5s infinite; }
+        .hero-title { font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 3px; position: relative; cursor: pointer; line-height: 1.2; }
+        .hero-name { background: linear-gradient(135deg, var(--primary-cyan), #00ccff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; animation: cyanPulse 3s ease-in-out infinite; position: relative; }
+        .hero-role { background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: block; font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 600; margin-top: 0.5rem; animation: purplePulse 3s ease-in-out infinite; animation-delay: 1.5s; letter-spacing: 4px; }
+        @keyframes cyanPulse { 0%,100%{filter:brightness(1) drop-shadow(0 0 15px rgba(0,255,255,0.6))} 50%{filter:brightness(1.1) drop-shadow(0 0 25px rgba(0,255,255,0.8))} }
+        @keyframes purplePulse { 0%,100%{filter:brightness(1) drop-shadow(0 0 15px rgba(255,0,255,0.6))} 50%{filter:brightness(1.1) drop-shadow(0 0 25px rgba(255,0,255,0.8))} }
+        .hero-subtitle { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 1rem; max-width: 700px; margin-left: auto; margin-right: auto; font-weight: 300; }
+        .hero-location { font-size: 0.9rem; color: var(--primary-orange); margin-bottom: 3rem; letter-spacing: 2px; text-transform: uppercase; }
+        .hero-location::before { content: '📍 '; }
+        .hero-buttons { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple)); color: var(--darker-bg); padding: 1.2rem 3rem; border: none; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s ease; clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%); display: inline-block; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,255,255,0.4); }
+        .btn-secondary { background: transparent; color: var(--primary-cyan); padding: 1.2rem 3rem; border: 2px solid var(--primary-cyan); text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s ease; clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%); display: inline-block; }
+        .btn-secondary:hover { background: var(--primary-cyan); color: var(--darker-bg); box-shadow: 0 0 30px var(--primary-cyan); }
+        .hero-ticker { overflow: hidden; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 0.8rem 0; margin-top: 2rem; }
+        .ticker-inner { display: flex; gap: 3rem; animation: ticker 20s linear infinite; white-space: nowrap; }
+        .ticker-item { color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
+        .ticker-item span { color: var(--primary-cyan); margin-right: 0.5rem; }
+        @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+        /* Stats */
+        .stats { padding: 80px 2rem; background: rgba(0,255,255,0.02); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .stats-container { max-width: 1400px; margin: 0 auto; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; text-align: center; }
+        .stat-item { position: relative; }
+        .stat-number { font-size: 4rem; font-weight: 900; background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: block; margin-bottom: 0.5rem; filter: drop-shadow(0 0 20px rgba(0,255,255,0.3)); }
+        .stat-label { font-size: 1rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Projects */
+        .projects { padding: 120px 2rem; position: relative; }
+        .projects-container { max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-title { font-size: 3rem; font-weight: 800; color: var(--primary-cyan); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; position: relative; text-shadow: 0 0 20px rgba(0,255,255,0.5); }
+        .section-title::after { content:''; position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); width:100px; height:3px; background: linear-gradient(90deg, var(--primary-cyan), var(--primary-purple)); box-shadow: 0 0 20px var(--primary-cyan); }
+        .section-subtitle { font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; margin-top: 1.5rem; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 2.5rem; }
+        .project-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 2.5rem; position: relative; transition: all 0.4s ease; backdrop-filter: blur(10px); clip-path: polygon(20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%, 0% 20px); }
+        .project-card::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background: linear-gradient(135deg, var(--primary-cyan), var(--primary-pink)); opacity:0; transition: opacity 0.3s ease; z-index:-1; }
+        .project-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,255,255,0.2); }
+        .project-card:hover::before { opacity: 0.05; }
+        .project-tag { display: inline-block; background: rgba(0,255,255,0.1); border: 1px solid rgba(0,255,255,0.3); color: var(--primary-cyan); padding: 0.3rem 0.8rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
+        .project-title { font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+        .project-subtitle { font-size: 0.85rem; color: var(--primary-orange); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .project-desc { color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .project-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .project-link { color: var(--primary-cyan); text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(0,255,255,0.3); padding-bottom: 2px; transition: all 0.3s ease; }
+        .project-link:hover { color: var(--primary-pink); border-color: var(--primary-pink); }
+
+        /* Services */
+        .services { padding: 120px 2rem; background: rgba(0,255,255,0.02); border-top: 1px solid var(--border-color); }
+        .services-container { max-width: 1400px; margin: 0 auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem; }
+        .service-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 3rem; position: relative; transition: all 0.4s ease; backdrop-filter: blur(10px); clip-path: polygon(20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%, 0% 20px); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,255,255,0.2); }
+        .service-number { font-size: 0.8rem; color: var(--primary-orange); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1rem; }
+        .service-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple)); display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; font-size: 2rem; clip-path: polygon(15px 0%, 100% 0%, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0% 100%, 0% 15px); box-shadow: 0 0 30px rgba(0,255,255,0.5); }
+        .service-card h3 { font-size: 1.5rem; font-weight: 700; color: var(--primary-cyan); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .service-card p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem; }
+        .service-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .service-tag { background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3); color: var(--primary-purple); padding: 0.2rem 0.6rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Process */
+        .process { padding: 120px 2rem; }
+        .process-container { max-width: 1400px; margin: 0 auto; }
+        .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 5rem; }
+        .process-step { background: var(--card-bg); border: 1px solid var(--border-color); padding: 2.5rem; position: relative; transition: all 0.4s ease; backdrop-filter: blur(10px); clip-path: polygon(20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%, 0% 20px); }
+        .process-step:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,255,255,0.15); }
+        .step-num { font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: block; margin-bottom: 1rem; }
+        .process-step h3 { font-size: 1.2rem; font-weight: 700; color: var(--primary-cyan); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .process-step p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+
+        /* Testimonials */
+        .testimonials { padding: 120px 2rem; background: rgba(0,255,255,0.02); border-top: 1px solid var(--border-color); }
+        .testimonials-container { max-width: 1400px; margin: 0 auto; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; margin-top: 5rem; }
+        .testimonial-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 2.5rem; position: relative; transition: all 0.4s ease; backdrop-filter: blur(10px); clip-path: polygon(20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%, 0% 20px); }
+        .testimonial-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,255,255,0.15); }
+        .stars { color: var(--secondary-amber); font-size: 1.1rem; margin-bottom: 1.5rem; text-shadow: 0 0 10px var(--secondary-amber); }
+        .testimonial-text { color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+        .author-avatar { width: 45px; height: 45px; background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; color: var(--darker-bg); clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px); }
+        .author-info { }
+        .author-name { font-weight: 700; color: var(--text-primary); font-size: 0.95rem; }
+        .author-business { color: var(--primary-orange); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* CTA */
+        .cta { padding: 120px 2rem; text-align: center; position: relative; border-top: 1px solid var(--border-color); }
+        .cta-container { max-width: 800px; margin: 0 auto; }
+        .cta h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem; }
+        .cta h2 span:first-child { background: linear-gradient(135deg, var(--primary-cyan), #00ccff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta h2 span:last-child { background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta p { color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 3rem; }
+        .whatsapp-btn { display: inline-flex; align-items: center; gap: 0.8rem; background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 1.3rem 3rem; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s ease; clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%); font-family: inherit; font-size: 1rem; }
+        .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,211,102,0.4); }
+
+        /* Footer */
+        .footer { padding: 60px 2rem 40px; border-top: 1px solid var(--border-color); text-align: center; background: rgba(0,0,0,0.5); }
+        .footer-content { max-width: 1400px; margin: 0 auto; }
+        .footer-logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-cyan); text-shadow: 0 0 15px var(--primary-cyan); margin-bottom: 1.5rem; display: block; }
+        .footer-logo::before { content: '>'; margin-right: 0.5rem; color: var(--primary-orange); }
+        .footer-logo::after { content: '_'; animation: blink 1s infinite; }
+        .footer-links { margin-bottom: 2rem; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+        .footer-links a { color: var(--text-secondary); text-decoration: none; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; transition: all 0.3s ease; padding: 0 0.5rem; }
+        .footer-links a:hover { color: var(--primary-cyan); text-shadow: 0 0 10px var(--primary-cyan); }
+        .footer-separator { color: var(--primary-cyan); opacity: 0.5; }
+        .footer-bottom { color: var(--text-secondary); font-size: 0.85rem; }
+
+        /* Scroll animations */
+        .fade-up { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--darker-bg); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--primary-cyan), var(--primary-pink)); border-radius: 4px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-button { display: block !important; }
+            .nav-links { display: none; }
+            .nav-bottom .cyber-button { display: none; }
+            .hero-title { font-size: 2.5rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-secondary { width: 100%; max-width: 300px; text-align: center; }
+            .projects-grid, .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .matrix-rain { display: none; }
+            .particles { opacity: 0.5; }
+            .data-streams { display: none; }
+            .footer-links { flex-direction: column; gap: 1rem; }
+            .footer-separator { display: none; }
+        }
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2rem; }
+            .hero-name { display: block; }
+            .mobile-menu { width: 90%; max-width: none; }
+        }
+        @media (min-width: 769px) {
+            .mobile-menu-button { display: none !important; }
+        }
+
+        @keyframes slideInLeft { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+        @keyframes slideInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    </style>
+</head>
+<body id="top">
+
+    <!-- Background -->
+    <div class="cyber-bg">
+        <div class="cyber-gradient"></div>
+        <div class="matrix-rain" id="matrixRain"></div>
+    </div>
+    <div class="particles" id="particlesContainer"></div>
+    <div class="data-streams" id="dataStreams"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay">
+        <div class="grid-lines"></div>
+        <div class="grid-glow"></div>
+    </div>
+    <div class="scanlines"></div>
+
+    <!-- Nav -->
+    <nav>
+        <div class="nav-container">
+            <a href="#top" class="logo">PAUL.DEV</a>
+            <ul class="nav-links">
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#contact">Hire Me</a></li>
+            </ul>
+            <div class="nav-bottom">
+                <a href="https://wa.me/2349162326648" class="cyber-button" target="_blank">Start Project</a>
+            </div>
+            <button class="mobile-menu-button" id="mobileMenuBtn">
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="#top" class="mobile-menu-logo">PAUL.DEV</a>
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        </div>
+        <div class="mobile-menu-cta">
+            <a href="https://wa.me/2349162326648" class="cyber-button" target="_blank">Start Project</a>
+        </div>
+        <nav class="mobile-menu-nav">
+            <ul>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#contact">Hire Me</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-badge">Available for projects</div>
+            <h1 class="hero-title">
+                <span class="hero-name">PAUL</span>
+                <span class="hero-role">Web Designer & Developer</span>
+            </h1>
+            <p class="hero-subtitle">I build fast, modern websites that convert visitors into customers. From fashion brands to car dealerships — beautifully crafted, every time.</p>
+            <p class="hero-location">Nigeria · Working Worldwide</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn-primary">View My Work</a>
+                <a href="#contact" class="btn-secondary">Let's Talk</a>
+            </div>
+            <div class="hero-ticker">
+                <div class="ticker-inner">
+                    <span class="ticker-item"><span>◆</span> Fashion Brands</span>
+                    <span class="ticker-item"><span>◆</span> Car Dealers</span>
+                    <span class="ticker-item"><span>◆</span> E-Commerce</span>
+                    <span class="ticker-item"><span>◆</span> Jewelry Stores</span>
+                    <span class="ticker-item"><span>◆</span> Service Businesses</span>
+                    <span class="ticker-item"><span>◆</span> Cleaning Services</span>
+                    <span class="ticker-item"><span>◆</span> Hair & Beauty</span>
+                    <span class="ticker-item"><span>◆</span> Fragrance Brands</span>
+                    <span class="ticker-item"><span>◆</span> Fashion Brands</span>
+                    <span class="ticker-item"><span>◆</span> Car Dealers</span>
+                    <span class="ticker-item"><span>◆</span> E-Commerce</span>
+                    <span class="ticker-item"><span>◆</span> Jewelry Stores</span>
+                    <span class="ticker-item"><span>◆</span> Service Businesses</span>
+                    <span class="ticker-item"><span>◆</span> Cleaning Services</span>
+                    <span class="ticker-item"><span>◆</span> Hair & Beauty</span>
+                    <span class="ticker-item"><span>◆</span> Fragrance Brands</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats fade-up" id="stats">
+        <div class="stats-container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">9+</span>
+                    <span class="stat-label">Projects Done</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">48H</span>
+                    <span class="stat-label">Avg Delivery</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Satisfaction</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Revisions</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects fade-up" id="projects">
+        <div class="projects-container">
+            <div class="section-header">
+                <h2 class="section-title">Selected Work</h2>
+                <p class="section-subtitle">9 Projects. Real Clients. Real Results.</p>
+            </div>
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div class="project-tag">Fashion · Landing Page</div>
+                    <h3 class="project-title">Ferans Atelier</h3>
+                    <p class="project-subtitle">Made-to-Measure Elegance</p>
+                    <p class="project-desc">Luxury fashion brand website for a bespoke tailoring studio. Elegant gold aesthetic with consultation booking and collection showcase.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Book Consultation →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Car Dealer · Full Website</div>
+                    <h3 class="project-title">Ajaz Autos</h3>
+                    <p class="project-subtitle">Import · Sell · Buy · Swap</p>
+                    <p class="project-desc">Full car dealership website with inventory management, WhatsApp enquiry system, and admin panel. Live at ajazautos.com</p>
+                    <div class="project-links">
+                        <a href="https://ajazautos.com" class="project-link" target="_blank">Live Site →</a>
+                        <a href="#" class="project-link">Browse Inventory →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Services · Business Website</div>
+                    <h3 class="project-title">Otecc Vision</h3>
+                    <p class="project-subtitle">Electrical & ICT Services</p>
+                    <p class="project-desc">Professional website for an electrical & ICT services company. Dark tech aesthetic with service showcase and WhatsApp booking.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Get Free Quote →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Luxury · E-Commerce</div>
+                    <h3 class="project-title">Rayo Aura</h3>
+                    <p class="project-subtitle">Scents & Sparkle</p>
+                    <p class="project-desc">Luxury perfume & jewelry brand with premium product showcase and WhatsApp ordering system. Dark gold aesthetic.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Order on WhatsApp →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Fragrance · Landing Page</div>
+                    <h3 class="project-title">Debbie Scent</h3>
+                    <p class="project-subtitle">Premium Fragrances</p>
+                    <p class="project-desc">Premium fragrance brand website with full product catalogue — perfumes, body sprays, roll-ons and more. Dark red aesthetic.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Shop on WhatsApp →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Fashion · E-Commerce</div>
+                    <h3 class="project-title">Tito's Luxe Avenue</h3>
+                    <p class="project-subtitle">Premium Fashion & Lifestyle</p>
+                    <p class="project-desc">Fashion & lifestyle brand selling lingerie, jewelry, fragrances and watches. Elegant dark green product catalogue.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Shop Now →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Beauty · Landing Page</div>
+                    <h3 class="project-title">Abby HairLux</h3>
+                    <p class="project-subtitle">Your Hair, Your Crown</p>
+                    <p class="project-desc">Premium wig & hair brand website with full product collection — lace fronts, curly wigs, braided wigs and more. Bold black & gold aesthetic.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Shop Now →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Services · Business Website</div>
+                    <h3 class="project-title">Bee & E Laundry</h3>
+                    <p class="project-subtitle">Laundry & Cleaning Services</p>
+                    <p class="project-desc">Professional cleaning & laundry services website. Clean blue & white design with service showcase and instant WhatsApp booking.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Book on WhatsApp →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tag">Jewelry · Luxury Brand</div>
+                    <h3 class="project-title">Millicent Jewelry</h3>
+                    <p class="project-subtitle">Luxury Jewelry · Timeless Elegance</p>
+                    <p class="project-desc">High-end jewelry brand website featuring moissanite, VVS diamonds, gold jewelry and luxury watches. Dark forest green with gold accents.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Collection →</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services fade-up" id="services">
+        <div class="services-container">
+            <div class="section-header">
+                <h2 class="section-title">Core Systems</h2>
+                <p class="section-subtitle">Services built for your growth</p>
+            </div>
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="service-number">01 //</div>
+                    <div class="service-icon">⚡</div>
+                    <h3>Landing Pages</h3>
+                    <p>High-converting, single-page designs crafted to capture leads and drive sales for your product or service.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">Conversion-focused</span>
+                        <span class="service-tag">Fast delivery</span>
+                        <span class="service-tag">Mobile-first</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">02 //</div>
+                    <div class="service-icon">🏢</div>
+                    <h3>Business Websites</h3>
+                    <p>Full multi-page websites that establish your brand, showcase your services, and build trust with clients.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">Multi-page</span>
+                        <span class="service-tag">SEO-ready</span>
+                        <span class="service-tag">Admin panel</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-number">03 //</div>
+                    <div class="service-icon">🛒</div>
+                    <h3>E-Commerce Stores</h3>
+                    <p>Beautiful online stores that make it easy for customers to browse, trust, and buy — with WhatsApp ordering integration.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">WhatsApp ordering</span>
+                        <span class="service-tag">Product catalogue</span>
+                        <span class="service-tag">Custom</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process fade-up" id="process">
+        <div class="process-container">
+            <div class="section-header">
+                <h2 class="section-title">How I Work</h2>
+                <p class="section-subtitle">Simple Process, Powerful Results</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step">
+                    <span class="step-num">01</span>
+                    <h3>Discovery</h3>
+                    <p>We talk about your goals, target audience, brand, and what you need the website to achieve.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-num">02</span>
+                    <h3>Design</h3>
+                    <p>I create a stunning, tailored design that matches your brand and speaks to your customers.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-num">03</span>
+                    <h3>Build</h3>
+                    <p>Your site is developed fast, clean, and fully responsive — works perfectly on all devices.</p>
+                </div>
+                <div class="process-step">
+                    <span class="step-num">04</span>
+                    <h3>Launch</h3>
+                    <p>We go live! I handle deployment, domain setup and make sure everything runs perfectly from day one.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials fade-up">
+        <div class="testimonials-container">
+            <div class="section-header">
+                <h2 class="section-title">Client Love</h2>
+                <p class="section-subtitle">What Clients Say</p>
+            </div>
+            <div class="testimonials-grid">
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Paul delivered an incredible website in just 2 days. The design was exactly what I envisioned — modern, clean, and my orders doubled within the first week."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <div class="author-name">Abby H.</div>
+                            <div class="author-business">Abby HairLux</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Incredible work — fast, professional, and the site looks better than competitors who spent 10x more. Will definitely hire again for my next project."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <div class="author-name">Ajaz Motors</div>
+                            <div class="author-business">Ajaz Autos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Paul has a rare combination of design talent and business knowledge. He didn't just build a website — he built a tool that actually brings in clients."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">F</div>
+                        <div class="author-info">
+                            <div class="author-name">Ferans Atelier</div>
+                            <div class="author-business">Fashion Brand</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta fade-up" id="contact">
+        <div class="cta-container">
+            <h2><span>LET'S BUILD </span><span>SOMETHING GREAT</span></h2>
+            <p>Ready to get a website that works as hard as you do?</p>
+            <a href="https://wa.me/2349162326648" class="whatsapp-btn" target="_blank">
+                💬 Start a Project on WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <span class="footer-logo">PAUL.DEV</span>
+            <div class="footer-links">
+                <a href="https://upwork.com" target="_blank">Upwork</a>
+                <span class="footer-separator">•</span>
+                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+                <span class="footer-separator">•</span>
+                <a href="https://wa.me/2349162326648" target="_blank">WhatsApp</a>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Paul. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+            const mobileMenuLinks = document.querySelectorAll('.mobile-menu-nav a');
+
+            if (!mobileMenuBtn || !mobileMenu) return;
+
+            function openMobileMenu() {
+                mobileMenuBtn.classList.add('active');
+                mobileMenu.classList.add('active');
+                mobileMenuOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                mobileMenuLinks.forEach((link, i) => {
+                    link.style.animation = 'none'; link.style.opacity = '0';
+                    setTimeout(() => { link.style.animation = 'slideInLeft 0.4s ease forwards'; }, 250 + (i * 100));
+                });
+            }
+            function closeMobileMenu() {
+                mobileMenuBtn.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            mobileMenuBtn.addEventListener('click', (e) => { e.preventDefault(); mobileMenu.classList.contains('active') ? closeMobileMenu() : openMobileMenu(); });
+            mobileMenuClose.addEventListener('click', closeMobileMenu);
+            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+            mobileMenuLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileMenu(); });
+        }
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initializeMobileMenu); } else { initializeMobileMenu(); }
+
+        // Matrix rain
+        function generateMatrixRain() {
+            const matrixRain = document.getElementById('matrixRain');
+            const characters = '01アイウエオカキクケコサシスセソタチツテトナニヌネノ';
+            const columns = Math.floor(window.innerWidth / 20);
+            for (let i = 0; i < columns; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = `${i * 20}px`;
+                column.style.animationDuration = `${Math.random() * 5 + 10}s`;
+                column.style.animationDelay = `${Math.random() * 5}s`;
+                let text = '';
+                for (let j = 0; j < Math.floor(Math.random() * 20 + 10); j++) {
+                    text += characters[Math.floor(Math.random() * characters.length)] + ' ';
+                }
+                column.textContent = text;
+                matrixRain.appendChild(column);
+            }
+        }
+
+        // Particles
+        function generateParticles() {
+            const container = document.getElementById('particlesContainer');
+            for (let i = 0; i < 50; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.animationDelay = `${Math.random() * 20}s`;
+                p.style.animationDuration = `${Math.random() * 10 + 20}s`;
+                container.appendChild(p);
+            }
+        }
+
+        // Data streams
+        function generateDataStreams() {
+            const ds = document.getElementById('dataStreams');
+            for (let i = 0; i < 10; i++) {
+                const s = document.createElement('div');
+                s.className = 'data-stream';
+                s.style.top = `${Math.random() * 100}%`;
+                s.style.left = '-300px';
+                s.style.animationDelay = `${Math.random() * 5}s`;
+                s.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+                ds.appendChild(s);
+            }
+        }
+
+        generateMatrixRain(); generateParticles(); generateDataStreams();
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                const mr = document.getElementById('matrixRain'); mr.innerHTML = ''; generateMatrixRain();
+            }, 250);
+        });
+
+        // Cursor glow (desktop)
+        if (window.innerWidth > 768) {
+            const cursorGlow = document.createElement('div');
+            cursorGlow.style.cssText = 'position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,255,0.1) 0%,transparent 70%);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:opacity 0.3s ease;opacity:0;';
+            document.body.appendChild(cursorGlow);
+            document.addEventListener('mousemove', (e) => { cursorGlow.style.left = e.clientX+'px'; cursorGlow.style.top = e.clientY+'px'; cursorGlow.style.opacity='1'; });
+            document.addEventListener('mouseleave', () => { cursorGlow.style.opacity='0'; });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.length > 1) {
+                    e.preventDefault();
+                    if (href === '#top') { window.scrollTo({top:0,behavior:'smooth'}); }
+                    else { const t = document.querySelector(href); if (t) t.scrollIntoView({behavior:'smooth',block:'start'}); }
+                }
+            });
+        });
+
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) { nav.style.background = 'rgba(15,15,35,0.95)'; nav.style.boxShadow = '0 0 30px rgba(0,255,255,0.2)'; }
+            else { nav.style.background = 'rgba(15,15,35,0.9)'; nav.style.boxShadow = 'none'; }
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Stats counter
+        const animateStats = () => {
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const raw = stat.textContent;
+                const target = parseInt(raw.replace(/[^\d]/g, ''));
+                if (!target) return;
+                let count = 0; const increment = target / 100;
+                const timer = setInterval(() => {
+                    count += increment;
+                    if (count >= target) { clearInterval(timer); count = target; }
+                    const suffix = raw.replace(/[\d]/g, '');
+                    stat.textContent = Math.floor(count) + suffix;
+                }, 20);
+            });
+        };
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { animateStats(); statsObserver.unobserve(e.target); } });
+        }, { threshold: 0.5 });
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // Floating cyber text
+        const cyberTexts = ['LOADING PORTFOLIO...', 'SYSTEM ONLINE', 'DESIGN_MODE.ACTIVE', 'BUILD_QUALITY: 100%'];
+        const style = document.createElement('style');
+        style.textContent = '@keyframes fadeOut{0%{opacity:0.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-50px)}}';
+        document.head.appendChild(style);
+        setInterval(() => {
+            const t = document.createElement('div');
+            t.textContent = cyberTexts[Math.floor(Math.random() * cyberTexts.length)];
+            t.style.cssText = `position:fixed;top:${Math.random()*100}vh;left:${Math.random()*100}vw;color:var(--primary-cyan);font-size:0.7rem;font-weight:700;z-index:1000;opacity:0.7;pointer-events:none;animation:fadeOut 3s ease-out forwards;text-shadow:0 0 10px var(--primary-cyan);font-family:'JetBrains Mono',monospace;`;
+            document.body.appendChild(t);
+            setTimeout(() => { if (t.parentNode) document.body.removeChild(t); }, 3000);
+        }, 6000);
+    </script>
+</body>
+</html>
